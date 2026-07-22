@@ -3,796 +3,738 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusShop - Modern E-Commerce</title>
+    <title>NexusShop — The Autumn Catalog, No. 24</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0a2540;
-            --accent: #00d4ff;
-            --light: #f6f9fc;
-            --dark: #1a1a1a;
-            --gray: #7a7a7a;
-            --success: #28a745;
+            --ink: #14161B;
+            --ink-soft: #2B2E36;
+            --paper: #FBFAF5;
+            --paper-dim: #F1EEE5;
+            --card: #FFFFFF;
+            --accent: #2A3FE0;
+            --accent-deep: #1B2AA8;
+            --sale: #C23B22;
+            --success: #16794F;
+            --line: #DEDAD0;
+            --muted: #71727A;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Inter', sans-serif;
-            color: var(--dark);
-            background-color: white;
+            color: var(--ink);
+            background-color: var(--paper);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-        }
+        h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.01em; }
+
+        .mono { font-family: 'IBM Plex Mono', monospace; }
+
+        a { color: inherit; }
 
         .container {
             width: 100%;
-            max-width: 1400px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 28px;
         }
 
-        /* Header Styles */
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        /* Header */
         header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: var(--paper);
+            border-bottom: 1px solid var(--line);
             position: sticky;
             top: 0;
             z-index: 100;
+        }
+
+        .header-top {
+            border-bottom: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            text-align: center;
+            padding: 7px 0;
+            text-transform: uppercase;
         }
 
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 0;
+            padding: 20px 0;
+            gap: 30px;
         }
 
         .logo {
-            font-size: 28px;
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--ink);
             text-decoration: none;
-            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+            letter-spacing: -0.01em;
         }
 
-        .logo span {
+        .logo em {
+            font-style: italic;
             color: var(--accent);
+            font-weight: 500;
         }
 
         nav ul {
             display: flex;
             list-style: none;
+            gap: 8px;
         }
 
-        nav ul li {
-            margin: 0 15px;
-            position: relative;
-        }
+        nav ul li { position: relative; }
 
-        nav ul li a {
+        nav ul li > a {
             text-decoration: none;
-            color: var(--dark);
+            color: var(--ink-soft);
             font-weight: 500;
-            transition: color 0.3s;
+            font-size: 14.5px;
+            transition: color 0.2s;
             display: flex;
             align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
         }
 
-        nav ul li a:hover {
-            color: var(--accent);
-        }
-
-        nav ul li a i {
-            margin-right: 5px;
-        }
-
-        .dropdown {
-            position: relative;
-        }
+        nav ul li > a:hover { color: var(--accent); }
 
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: white;
-            min-width: 200px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            background-color: var(--card);
+            min-width: 210px;
+            box-shadow: 0 20px 40px rgba(20, 22, 27, 0.12);
+            border: 1px solid var(--line);
             z-index: 1;
-            border-radius: 8px;
-            padding: 10px 0;
+            padding: 6px 0;
             top: 100%;
             left: 0;
         }
 
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
+        .dropdown:hover .dropdown-content { display: block; }
 
         .dropdown-content a {
-            padding: 10px 20px;
-            display: block;
-            color: var(--dark);
+            padding: 10px 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--ink-soft);
+            font-size: 14px;
+            text-decoration: none;
         }
 
-        .dropdown-content a:hover {
-            background-color: var(--light);
-        }
+        .dropdown-content a:hover { background-color: var(--paper-dim); color: var(--accent); }
 
         .search-bar {
             display: flex;
             align-items: center;
-            background-color: var(--light);
-            border-radius: 30px;
-            padding: 8px 15px;
-            width: 250px;
+            background-color: var(--paper-dim);
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            padding: 9px 14px;
+            width: 240px;
         }
 
         .search-bar input {
             border: none;
             background: transparent;
             width: 100%;
-            padding: 5px;
+            padding: 0 5px;
             outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--ink);
         }
 
         .search-bar button {
             background: transparent;
             border: none;
-            color: var(--gray);
+            color: var(--muted);
             cursor: pointer;
         }
 
-        .header-icons {
-            display: flex;
-            align-items: center;
-        }
+        .header-icons { display: flex; align-items: center; gap: 6px; }
 
         .header-icons a {
-            margin-left: 20px;
-            color: var(--dark);
-            position: relative;
-            text-decoration: none;
-        }
-
-        .header-icons a:hover {
-            color: var(--accent);
-        }
-
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background-color: var(--accent);
-            color: white;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
-            font-weight: bold;
+            color: var(--ink);
+            position: relative;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-icons a:hover { color: var(--accent); }
+
+        .cart-count {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
         }
 
         .mobile-menu-btn {
             display: none;
             background: none;
             border: none;
-            font-size: 24px;
+            font-size: 22px;
             cursor: pointer;
+            color: var(--ink);
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
-            height: 500px;
-            background: linear-gradient(rgba(10, 37, 64, 0.7), rgba(10, 37, 64, 0.7)), 
-                        url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
-            background-size: cover;
-            background-position: center;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: stretch;
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            padding: 90px 60px 90px 28px;
+            max-width: 620px;
+            margin-left: auto;
             display: flex;
-            align-items: center;
-            color: white;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            margin: 0 10px;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #00b8e0;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Categories Section */
-        .section-title {
-            text-align: center;
-            margin: 60px 0 30px;
-        }
-
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-
-        .section-title p {
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 20px;
-            margin-bottom: 60px;
-        }
-
-        .category-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
-            text-align: center;
-            padding: 20px 10px;
-        }
-
-        .category-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .category-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-            color: var(--accent);
-        }
-
-        .category-card h3 {
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-
-        .category-card p {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        /* Products Section */
-        .products {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-            margin-bottom: 60px;
-        }
-
-        .product-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
+            flex-direction: column;
+            justify-content: center;
             position: relative;
         }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        .hero-edition {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 130px;
+            line-height: 1;
+            color: var(--paper-dim);
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            z-index: 0;
+            -webkit-text-stroke: 1px var(--line);
+            color: transparent;
+            pointer-events: none;
+        }
+
+        .hero-copy > * { position: relative; z-index: 1; }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.05;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .hero h1 i { font-style: italic; color: var(--accent); font-weight: 500; }
+
+        .hero p {
+            font-size: 16.5px;
+            color: var(--ink-soft);
+            margin-bottom: 34px;
+            max-width: 460px;
+        }
+
+        .hero-buttons { display: flex; gap: 16px; align-items: center; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: all 0.25s;
+            border-radius: 2px;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary { background-color: var(--ink); color: var(--paper); }
+        .btn-primary:hover { background-color: var(--accent); transform: translateY(-2px); }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+        .hero-image-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 480px;
+        }
+
+        .hero-tag {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: var(--paper);
+            padding: 10px 16px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--ink);
+        }
+
+        .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+
+        /* Section headers */
+        .section {
+            padding: 90px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 46px;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            font-size: 34px;
+            max-width: 520px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 360px;
+            font-size: 14.5px;
+        }
+
+        /* Category index */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
+
+        .category-card {
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 30px 22px;
+            transition: background-color 0.25s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .category-card:hover { background-color: var(--paper-dim); }
+
+        .category-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 22px;
+            display: block;
+        }
+
+        .category-icon { font-size: 22px; margin-bottom: 14px; color: var(--ink); }
+
+        .category-card h3 { font-size: 16px; margin-bottom: 6px; font-weight: 600; }
+
+        .category-card p { color: var(--muted); font-size: 13px; }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background-color: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .product-card {
+            background-color: var(--card);
+            transition: transform 0.25s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { z-index: 2; box-shadow: 0 20px 40px rgba(20,22,27,0.12); }
+
+        .product-photo { position: relative; overflow: hidden; }
+
+        .product-num {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--paper);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            padding: 4px 8px;
+            z-index: 2;
+            border: 1px solid var(--ink);
         }
 
         .product-badge {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: var(--success);
+            top: 14px;
+            right: 14px;
+            background-color: var(--sale);
             color: white;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
+            padding: 4px 9px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 0.03em;
+            z-index: 2;
         }
+        .product-badge.new { background-color: var(--success); }
+        .product-badge.best { background-color: var(--ink); }
 
         .product-img {
             width: 100%;
-            height: 200px;
+            height: 230px;
             object-fit: cover;
+            transition: transform 0.5s;
         }
 
-        .product-info {
-            padding: 15px;
-        }
+        .product-card:hover .product-img { transform: scale(1.045); }
 
-        .product-info h3 {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
+        .product-info { padding: 20px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
+
+        .product-info h3 { font-size: 16px; margin-bottom: 8px; font-weight: 500; }
 
         .product-info .price {
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
 
         .product-info .old-price {
             text-decoration: line-through;
-            color: var(--gray);
-            font-size: 14px;
-            margin-left: 5px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-left: 6px;
+            font-weight: 400;
         }
 
-        .product-info .rating {
-            color: #ffc107;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
+        .product-info .rating { color: var(--ink); margin-bottom: 18px; font-size: 12.5px; color: var(--muted); }
+        .product-info .rating .stars { color: var(--sale); letter-spacing: 1px; }
 
         .add-to-cart {
             width: 100%;
-            padding: 8px 0;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 5px;
+            padding: 11px 0;
+            background-color: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: all 0.2s;
             font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.03em;
+            margin-top: auto;
+            text-transform: uppercase;
+            font-family: 'IBM Plex Mono', monospace;
         }
 
-        .add-to-cart:hover {
-            background-color: var(--accent);
-        }
+        .add-to-cart:hover { background-color: var(--ink); color: var(--paper); }
 
-        /* Deals Section */
-        .deals {
-            background-color: var(--light);
-            padding: 60px 0;
-            margin-bottom: 60px;
-        }
+        /* Deals */
+        .deals { background-color: var(--ink); color: var(--paper); }
+
+        .deals .eyebrow { color: #8FA0FF; }
+        .deals .eyebrow::before { background: #8FA0FF; }
+        .deals .section-header p { color: #A8A9B3; }
+        .deals .section-header h2 { color: var(--paper); }
 
         .deal-container {
             display: flex;
-            align-items: center;
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            align-items: stretch;
+            border: 1px solid rgba(255,255,255,0.14);
         }
 
-        .deal-img {
-            width: 50%;
-            height: 400px;
-            object-fit: cover;
-        }
+        .deal-img { width: 46%; height: 460px; object-fit: cover; }
 
-        .deal-content {
-            width: 50%;
-            padding: 40px;
-        }
+        .deal-content { width: 54%; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
 
-        .deal-timer {
-            display: flex;
-            margin: 20px 0 30px;
-        }
+        .deal-content h3 { font-size: 32px; color: var(--paper); margin-bottom: 14px; }
+        .deal-content > p { color: #B7B8C2; margin-bottom: 10px; max-width: 420px; }
+
+        .deal-timer { display: flex; margin: 28px 0 30px; gap: 12px; }
 
         .timer-box {
             text-align: center;
-            margin-right: 15px;
-            background-color: var(--primary);
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-            min-width: 60px;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 14px;
+            min-width: 64px;
+            font-family: 'IBM Plex Mono', monospace;
         }
 
-        .timer-box span:first-child {
-            font-size: 24px;
-            font-weight: 700;
-            display: block;
-        }
+        .timer-box span:first-child { font-size: 26px; font-weight: 600; display: block; color: var(--paper); }
+        .timer-box span:last-child { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8B8C97; }
 
-        .timer-box span:last-child {
-            font-size: 12px;
-            opacity: 0.8;
-        }
+        .deal-price { font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; color: var(--paper); margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+        .deal-old-price { text-decoration: line-through; color: #8B8C97; font-size: 17px; font-weight: 400; }
+        .deal-discount { background-color: var(--sale); color: white; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+        .deal-stock { color: #B7B8C2; font-size: 14px; margin-bottom: 6px; }
+        .deal-stock strong { color: var(--paper); }
 
-        .deal-price {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
+        .deals .btn-primary { background-color: var(--paper); color: var(--ink); align-self: flex-start; margin-top: 20px; }
+        .deals .btn-primary:hover { background-color: var(--accent); color: var(--paper); }
 
-        .deal-old-price {
-            text-decoration: line-through;
-            color: var(--gray);
-            font-size: 18px;
-            margin-left: 10px;
-        }
-
-        .deal-discount {
-            background-color: #ff4757;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            margin-bottom: 60px;
-        }
-
+        /* Testimonials */
         .testimonial-slider {
             display: flex;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            gap: 30px;
-            padding: 20px 0;
-            scrollbar-width: none; /* Firefox */
+            gap: 1px;
+            background-color: var(--line);
+            border: 1px solid var(--line);
+            scrollbar-width: none;
         }
-
-        .testimonial-slider::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
-        }
+        .testimonial-slider::-webkit-scrollbar { display: none; }
 
         .testimonial-card {
-            min-width: 350px;
-            background-color: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 360px;
+            flex: 1;
+            background-color: var(--card);
+            padding: 36px;
             scroll-snap-align: start;
         }
 
-        .testimonial-card .rating {
-            color: #ffc107;
-            margin-bottom: 15px;
-        }
+        .testimonial-card .rating { color: var(--sale); margin-bottom: 20px; letter-spacing: 2px; }
 
         .testimonial-card p {
+            font-family: 'Fraunces', serif;
             font-style: italic;
-            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 26px;
+            color: var(--ink-soft);
         }
 
-        .user-info {
-            display: flex;
-            align-items: center;
-        }
+        .user-info { display: flex; align-items: center; }
 
         .user-avatar {
-            width: 50px;
-            height: 50px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             object-fit: cover;
-            margin-right: 15px;
+            margin-right: 14px;
+            filter: grayscale(20%);
         }
 
-        .user-name {
-            font-weight: 600;
-        }
+        .user-name { font-weight: 600; font-size: 14px; }
+        .user-title { color: var(--muted); font-size: 12.5px; font-family: 'IBM Plex Mono', monospace; }
 
-        .user-title {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        /* Newsletter Section */
+        /* Newsletter */
         .newsletter {
-            background-color: var(--primary);
-            color: white;
-            padding: 60px 0;
+            background-color: var(--paper-dim);
+            padding: 80px 0;
             text-align: center;
-            margin-bottom: 60px;
+            border-bottom: 1px solid var(--line);
         }
 
-        .newsletter h2 {
-            margin-bottom: 20px;
-        }
+        .newsletter .eyebrow { justify-content: center; }
 
-        .newsletter p {
-            max-width: 600px;
-            margin: 0 auto 30px;
-            opacity: 0.8;
-        }
+        .newsletter h2 { margin-bottom: 16px; font-size: 32px; }
+
+        .newsletter p { max-width: 520px; margin: 0 auto 32px; color: var(--muted); }
 
         .newsletter-form {
             display: flex;
-            max-width: 500px;
+            max-width: 460px;
             margin: 0 auto;
+            border: 1px solid var(--ink);
         }
 
         .newsletter-form input {
             flex: 1;
-            padding: 15px;
+            padding: 15px 18px;
             border: none;
-            border-radius: 30px 0 0 30px;
             outline: none;
+            background: var(--card);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
         }
 
         .newsletter-form button {
-            padding: 0 30px;
-            background-color: var(--accent);
-            color: white;
+            padding: 0 26px;
+            background-color: var(--ink);
+            color: var(--paper);
             border: none;
-            border-radius: 0 30px 30px 0;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: background-color 0.2s;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.03em;
         }
 
-        .newsletter-form button:hover {
-            background-color: #00b8e0;
-        }
+        .newsletter-form button:hover { background-color: var(--accent); }
 
         /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 60px 0 20px;
-        }
+        footer { background-color: var(--ink); color: var(--paper); padding: 70px 0 24px; }
 
         .footer-container {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
             gap: 40px;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .footer-col h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
+            font-size: 15px;
+            margin-bottom: 22px;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+            color: #8B8C97;
         }
 
-        .footer-col h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 50px;
-            height: 2px;
-            background-color: var(--accent);
-        }
+        .footer-col.brand p { color: #B7B8C2; font-size: 14px; max-width: 280px; }
+        .footer-col.brand .logo { color: var(--paper); }
 
-        .footer-col ul {
-            list-style: none;
-        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #C9CAD2; text-decoration: none; transition: color 0.2s; font-size: 14.5px; }
+        .footer-col ul li a:hover { color: var(--accent); }
 
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
-
-        .footer-col ul li a {
-            color: #b3b3b3;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--accent);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255,255,255,0.2);
             color: white;
-            transition: all 0.3s;
+            transition: all 0.2s;
+            text-decoration: none;
         }
 
-        .social-links a:hover {
-            background-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .payment-methods {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .payment-methods img {
-            height: 25px;
-            filter: brightness(0) invert(1);
-            opacity: 0.7;
-        }
+        .social-links a:hover { background-color: var(--accent); border-color: var(--accent); }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #b3b3b3;
-            font-size: 14px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            color: #7C7D88;
+            font-size: 13px;
+            font-family: 'IBM Plex Mono', monospace;
         }
 
-        /* Responsive Styles */
+        /* Responsive */
         @media (max-width: 1200px) {
-            .categories {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .products {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .deal-container {
-                flex-direction: column;
-            }
-            
-            .deal-img, .deal-content {
-                width: 100%;
-            }
-            
-            .deal-img {
-                height: 300px;
-            }
+            .categories { grid-template-columns: repeat(3, 1fr); }
+            .products { grid-template-columns: repeat(3, 1fr); }
+            .hero { grid-template-columns: 1fr; }
+            .hero-copy { margin: 0; max-width: none; padding: 70px 28px 50px; }
+            .hero-edition { display: none; }
+            .deal-container { flex-direction: column; }
+            .deal-img, .deal-content { width: 100%; }
+            .deal-img { height: 280px; }
         }
 
         @media (max-width: 992px) {
-            .footer-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .footer-container { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
-            .header-container {
-                flex-wrap: wrap;
-            }
-            
-            .search-bar {
-                order: 3;
-                width: 100%;
-                margin-top: 15px;
-            }
-            
-            .categories {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .products {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .hero h1 {
-                font-size: 36px;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            nav {
-                display: none;
-                width: 100%;
-                order: 4;
-                margin-top: 15px;
-            }
-            
-            nav.active {
-                display: block;
-            }
-            
-            nav ul {
-                flex-direction: column;
-            }
-            
-            nav ul li {
-                margin: 10px 0;
-            }
-            
-            .dropdown-content {
-                position: static;
-                box-shadow: none;
-                display: none;
-                padding-left: 20px;
-            }
-            
-            .dropdown:hover .dropdown-content {
-                display: none;
-            }
-            
-            .dropdown.active .dropdown-content {
-                display: block;
-            }
+            .header-container { flex-wrap: wrap; }
+            .search-bar { order: 3; width: 100%; margin-top: 14px; }
+            .categories { grid-template-columns: repeat(2, 1fr); }
+            .products { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 38px; }
+            .mobile-menu-btn { display: block; }
+            nav { display: none; width: 100%; order: 4; margin-top: 14px; }
+            nav.active { display: block; }
+            nav ul { flex-direction: column; gap: 0; }
+            .dropdown-content { position: static; box-shadow: none; display: none; border: none; padding-left: 20px; }
+            .dropdown:hover .dropdown-content { display: none; }
+            .dropdown.active .dropdown-content { display: block; }
+            .section { padding: 60px 0; }
         }
 
         @media (max-width: 576px) {
-            .categories, .products {
-                grid-template-columns: 1fr;
-            }
-            
-            .newsletter-form {
-                flex-direction: column;
-            }
-            
-            .newsletter-form input, .newsletter-form button {
-                border-radius: 30px;
-            }
-            
-            .newsletter-form button {
-                margin-top: 10px;
-                padding: 15px;
-            }
-            
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
+            .categories, .products { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; border: none; gap: 10px; }
+            .newsletter-form input, .newsletter-form button { border: 1px solid var(--ink); }
+            .footer-container { grid-template-columns: 1fr; }
+            .hero-copy { padding: 50px 20px 40px; }
         }
     </style>
 </head>
 <body>
     <!-- Header -->
     <header>
+        <div class="header-top">Free shipping on orders over $75 — Autumn Catalog No. 24 now shipping</div>
         <div class="container header-container">
-            <a href="#" class="logo">Nexus<span>Shop</span></a>
-            
+            <a href="#" class="logo">Nexus<em>Shop</em></a>
+
             <nav id="mainNav">
                 <ul>
-                    <li><a href="#"><em class="fas fa-home"></em> Home</a></li>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
                     <li class="dropdown">
-                        <a href="#"><i class="fas fa-th-large"></i> Categories <i class="fas fa-chevron-down"></i></a>
+                        <a href="#"><i class="fas fa-th-large"></i> Categories <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
                         <div class="dropdown-content">
                             <a href="#"><i class="fas fa-mobile-alt"></i> Smartphones</a>
                             <a href="#"><i class="fas fa-laptop"></i> Laptops</a>
@@ -808,12 +750,12 @@
                     <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
                 </ul>
             </nav>
-            
+
             <div class="search-bar">
-                <input type="text" placeholder="Search products...">
+                <input type="text" placeholder="Search the catalog...">
                 <button type="submit"><i class="fas fa-search"></i></button>
             </div>
-            
+
             <div class="header-icons">
                 <a href="#"><i class="far fa-user"></i></a>
                 <a href="#"><i class="far fa-heart"></i></a>
@@ -825,189 +767,227 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>Autumn Collection 2023</h1>
-            <p>Discover the latest trends in fashion, technology and accessories with up to 40% off selected items</p>
+        <div class="hero-copy">
+            <div class="hero-edition">24</div>
+            <div class="eyebrow">Edition No. 24 — Autumn</div>
+            <h1>Dressed for the <i>season ahead</i>, built to outlast it</h1>
+            <p>A tightly edited drop of tech, footwear and outerwear — chosen for the year, not the week. Up to 40% off selected entries while the edition lasts.</p>
             <div class="hero-buttons">
-                <a href="#" class="btn btn-primary">Shop Now</a>
-                <a href="#" class="btn btn-secondary">Explore Deals</a>
+                <a href="#" class="btn btn-primary">Shop the edition <i class="fas fa-arrow-right"></i></a>
+                <a href="#" class="btn btn-secondary">See today's deals</a>
             </div>
+        </div>
+        <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Autumn collection">
+            <div class="hero-tag"><span class="dot"></span> IN STOCK — SHIPS TODAY</div>
         </div>
     </section>
 
     <!-- Categories Section -->
-    <section class="container">
-        <div class="section-title">
-            <h2>Shop by Category</h2>
-            <p>Browse through our wide range of products in different categories</p>
+    <section class="container section">
+        <div class="section-header">
+            <div>
+                <div class="eyebrow">The Index</div>
+                <h2>Shop by category</h2>
+            </div>
+            <p>Six departments, curated tightly rather than stocked deep — everything earns its place.</p>
         </div>
-        
+
         <div class="categories">
-            <div class="category-card">
+            <a href="#" class="category-card">
+                <span class="category-num mono">01</span>
                 <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
                 <h3>Smartphones</h3>
                 <p>Latest models from top brands</p>
-            </div>
-            <div class="category-card">
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-num mono">02</span>
                 <div class="category-icon"><i class="fas fa-laptop"></i></div>
                 <h3>Laptops</h3>
                 <p>Powerful machines for work & play</p>
-            </div>
-            <div class="category-card">
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-num mono">03</span>
                 <div class="category-icon"><i class="fas fa-tshirt"></i></div>
                 <h3>Clothing</h3>
                 <p>Trendy outfits for every occasion</p>
-            </div>
-            <div class="category-card">
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-num mono">04</span>
                 <div class="category-icon"><i class="fas fa-headphones"></i></div>
                 <h3>Gadgets</h3>
                 <p>Smart devices for modern life</p>
-            </div>
-            <div class="category-card">
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-num mono">05</span>
                 <div class="category-icon"><i class="fas fa-shoe-prints"></i></div>
                 <h3>Footwear</h3>
                 <p>Comfortable & stylish shoes</p>
-            </div>
-            <div class="category-card">
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-num mono">06</span>
                 <div class="category-icon"><i class="fas fa-watch"></i></div>
                 <h3>Accessories</h3>
                 <p>Complete your look</p>
-            </div>
+            </a>
         </div>
     </section>
 
     <!-- Trending Products -->
-    <section class="container">
-        <div class="section-title">
-            <h2>Trending Products</h2>
-            <p>Discover what's popular right now</p>
+    <section class="container section">
+        <div class="section-header">
+            <div>
+                <div class="eyebrow">Current Entries</div>
+                <h2>Trending this week</h2>
+            </div>
+            <p>Ranked by what's actually leaving the warehouse, updated daily.</p>
         </div>
-        
+
         <div class="products">
             <div class="product-card">
-                <span class="product-badge">New</span>
-                <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Smartphone" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 001</span>
+                    <span class="product-badge new">New</span>
+                    <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Smartphone" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>iPhone 14 Pro Max</h3>
                     <div class="price">$1,099 <span class="old-price">$1,199</span></div>
-                    <div class="rating">★★★★★ <span>(128)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★★</span> 128 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Laptop" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 002</span>
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Laptop" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>MacBook Pro 14"</h3>
                     <div class="price">$1,999</div>
-                    <div class="rating">★★★★☆ <span>(86)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★☆</span> 86 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <span class="product-badge">-25%</span>
-                <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Smartwatch" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 003</span>
+                    <span class="product-badge">-25%</span>
+                    <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Smartwatch" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Apple Watch Series 8</h3>
                     <div class="price">$349 <span class="old-price">$399</span></div>
-                    <div class="rating">★★★★★ <span>(214)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★★</span> 214 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sneakers" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 004</span>
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sneakers" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Nike Air Max 270</h3>
                     <div class="price">$150</div>
-                    <div class="rating">★★★★☆ <span>(53)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★☆</span> 53 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Camera" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 005</span>
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Camera" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Sony A7 IV Camera</h3>
                     <div class="price">$2,499</div>
-                    <div class="rating">★★★★★ <span>(42)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★★</span> 42 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <span class="product-badge">Bestseller</span>
-                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Perfume" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 006</span>
+                    <span class="product-badge best">Bestseller</span>
+                    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Perfume" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Chanel No. 5</h3>
                     <div class="price">$120</div>
-                    <div class="rating">★★★★★ <span>(189)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★★</span> 189 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Backpack" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 007</span>
+                    <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Backpack" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Travel Backpack</h3>
                     <div class="price">$79 <span class="old-price">$99</span></div>
-                    <div class="rating">★★★★☆ <span>(67)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★☆</span> 67 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Headphones" class="product-img">
+                <div class="product-photo">
+                    <span class="product-num">No. 008</span>
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Headphones" class="product-img">
+                </div>
                 <div class="product-info">
                     <h3>Sony WH-1000XM5</h3>
                     <div class="price">$399</div>
-                    <div class="rating">★★★★★ <span>(156)</span></div>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <div class="rating"><span class="stars">★★★★★</span> 156 reviews</div>
+                    <button class="add-to-cart">Add to cart</button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Deals Section -->
-    <section class="deals">
+    <section class="deals section">
         <div class="container">
-            <div class="section-title">
-                <h2>Flash Sale</h2>
-                <p>Limited time offers - don't miss out!</p>
+            <div class="section-header">
+                <div>
+                    <div class="eyebrow">Featured Entry</div>
+                    <h2>Today's flash sale</h2>
+                </div>
+                <p>One item, deeply discounted, until the clock below runs out.</p>
             </div>
-            
+
             <div class="deal-container">
-                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="MacBook Deal" class="deal-img">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="MacBook Deal" class="deal-img">
                 <div class="deal-content">
                     <h3>MacBook Air M2</h3>
-                    <p>The incredibly thin and light MacBook Air with the powerful M2 chip.</p>
-                    
+                    <p>Incredibly thin, incredibly light, and powerful enough to not think about it again.</p>
+
                     <div class="deal-timer">
-                        <div class="timer-box">
-                            <span id="hours">24</span>
-                            <span>Hours</span>
-                        </div>
-                        <div class="timer-box">
-                            <span id="minutes">59</span>
-                            <span>Minutes</span>
-                        </div>
-                        <div class="timer-box">
-                            <span id="seconds">59</span>
-                            <span>Seconds</span>
-                        </div>
+                        <div class="timer-box"><span id="hours">24</span><span>Hours</span></div>
+                        <div class="timer-box"><span id="minutes">59</span><span>Minutes</span></div>
+                        <div class="timer-box"><span id="seconds">59</span><span>Seconds</span></div>
                     </div>
-                    
+
                     <div class="deal-price">$999 <span class="deal-old-price">$1,199</span> <span class="deal-discount">-17%</span></div>
-                    
-                    <p>Only <strong>12</strong> items left at this price!</p>
-                    
-                    <button class="btn btn-primary" style="padding: 12px 30px; margin-top: 20px;">Buy Now</button>
+                    <p class="deal-stock">Only <strong>12</strong> left at this price</p>
+
+                    <a href="#" class="btn btn-primary">Buy now</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section class="container testimonials">
-        <div class="section-title">
-            <h2>What Our Customers Say</h2>
-            <p>Trusted by thousands of happy customers worldwide</p>
+    <section class="container section">
+        <div class="section-header">
+            <div>
+                <div class="eyebrow">Reader Mail</div>
+                <h2>What customers say</h2>
+            </div>
+            <p>Unedited, pulled straight from verified orders.</p>
         </div>
-        
+
         <div class="testimonial-slider">
             <div class="testimonial-card">
                 <div class="rating">★★★★★</div>
@@ -1059,8 +1039,9 @@
     <!-- Newsletter Section -->
     <section class="newsletter">
         <div class="container">
-            <h2>Stay Updated</h2>
-            <p>Subscribe to our newsletter and get 10% off your first order plus exclusive access to sales and new arrivals.</p>
+            <div class="eyebrow">Stay in Print</div>
+            <h2>Join the mailing list</h2>
+            <p>Get 10% off your first order, plus first look at every new edition before it goes live.</p>
             <form class="newsletter-form">
                 <input type="email" placeholder="Enter your email address" required>
                 <button type="submit">Subscribe</button>
@@ -1072,9 +1053,9 @@
     <footer>
         <div class="container">
             <div class="footer-container">
-                <div class="footer-col">
-                    <h3>NexusShop</h3>
-                    <p>Your one-stop destination for all the latest products in technology, fashion, and lifestyle.</p>
+                <div class="footer-col brand">
+                    <a href="#" class="logo">Nexus<em>Shop</em></a>
+                    <p style="margin-top:18px;">Your one-stop destination for the latest in technology, fashion, and lifestyle — curated one edition at a time.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
@@ -1111,105 +1092,72 @@
                         <li><a href="#">Terms of Service</a></li>
                         <li><a href="#">Blog</a></li>
                     </ul>
-                    <div class="payment-methods">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
-                        <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="American Express">
-                        <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png" alt="PayPal">
-                    </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; 2023 NexusShop. All rights reserved.</p>
+                <p>&copy; 2026 NexusShop. All rights reserved. — Catalog Edition No. 24</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-        });
-        
-        // Dropdown Toggle for Mobile
-        const dropdowns = document.querySelectorAll('.dropdown');
-        
-        dropdowns.forEach(dropdown => {
+        mobileMenuBtn.addEventListener('click', () => mainNav.classList.toggle('active'));
+
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
             dropdown.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    dropdown.classList.toggle('active');
-                }
+                if (window.innerWidth <= 768) dropdown.classList.toggle('active');
             });
         });
-        
-        // Countdown Timer
+
         function updateCountdown() {
             const now = new Date();
             const endOfDay = new Date();
             endOfDay.setHours(23, 59, 59, 999);
-            
             const diff = endOfDay - now;
-            
             const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-            
-            document.getElementById('hours').textContent = String(Math.floor(hours)).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         }
-        
         setInterval(updateCountdown, 1000);
         updateCountdown();
-        
-        // Add to Cart Animation
+
         const addToCartButtons = document.querySelectorAll('.add-to-cart');
         const cartCount = document.querySelector('.cart-count');
-        
         addToCartButtons.forEach(button => {
             button.addEventListener('click', () => {
-                // Animation effect
-                button.textContent = 'Added!';
+                const original = button.textContent;
+                button.textContent = 'Added ✓';
                 button.style.backgroundColor = 'var(--success)';
-                
-                // Update cart count
+                button.style.color = '#fff';
+                button.style.borderColor = 'var(--success)';
                 const currentCount = parseInt(cartCount.textContent);
                 cartCount.textContent = currentCount + 1;
-                
-                // Reset button after animation
                 setTimeout(() => {
-                    button.textContent = 'Add to Cart';
-                    button.style.backgroundColor = 'var(--primary)';
+                    button.textContent = original;
+                    button.style.backgroundColor = '';
+                    button.style.color = '';
+                    button.style.borderColor = '';
                 }, 1000);
             });
         });
-        
-        // Testimonial Slider
+
         const testimonialSlider = document.querySelector('.testimonial-slider');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        
+        let isDown = false, startX, scrollLeft;
         testimonialSlider.addEventListener('mousedown', (e) => {
             isDown = true;
             startX = e.pageX - testimonialSlider.offsetLeft;
             scrollLeft = testimonialSlider.scrollLeft;
         });
-        
-        testimonialSlider.addEventListener('mouseleave', () => {
-            isDown = false;
-        });
-        
-        testimonialSlider.addEventListener('mouseup', () => {
-            isDown = false;
-        });
-        
+        testimonialSlider.addEventListener('mouseleave', () => isDown = false);
+        testimonialSlider.addEventListener('mouseup', () => isDown = false);
         testimonialSlider.addEventListener('mousemove', (e) => {
-            if(!isDown) return;
+            if (!isDown) return;
             e.preventDefault();
             const x = e.pageX - testimonialSlider.offsetLeft;
             const walk = (x - startX) * 2;
